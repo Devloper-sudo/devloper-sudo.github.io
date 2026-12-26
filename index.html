@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reign Developer — Independent App Developer</title>
+
+    <meta name="description"
+          content="Independent Android and iOS developer creating simple, thoughtful and beautifully designed mobile applications.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: #09090d;
+            --primary: #a78bfa;
+            --secondary: #67e8f9;
+            --text: #f5f5f7;
+            --muted: #9999ab;
+            --border: rgba(255,255,255,0.09);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+              radial-gradient(circle at 15% 20%, #6626cc30, transparent 35%),
+              radial-gradient(circle at 85% 55%, #0891b220, transparent 35%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 24px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 28px 0;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .hero {
+            min-height: 82vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 80px 0;
+            animation: fadeUp 1s ease;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            background: #ffffff08;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 13px;
+            color: #c4b5fd;
+            margin-bottom: 30px;
+        }
+
+        .dot {
+            height: 8px;
+            width: 8px;
+            border-radius: 50%;
+            background: #4ade80;
+            box-shadow: 0 0 15px #4ade80;
+            animation: pulse 2s infinite;
+        }
+
+        h1 {
+            font-size: clamp(48px, 8vw, 100px);
+            line-height: 1.05;
+            font-weight: 700;
+            letter-spacing: -0.065em;
+        }
+
+        .gradient {
+            background: linear-gradient(
+                110deg, #a78bfa, #67e8f9, #f0abfc, #a78bfa
+            );
+            background-size: 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradient 8s ease infinite;
+        }
+
+        .hero p {
+            max-width: 600px;
+            color: var(--muted);
+            font-size: 19px;
+            line-height: 1.8;
+            margin: 28px 0 38px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 16px 28px;
+            border-radius: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .primary {
+            background: white;
+            color: #101014;
+        }
+
+        .secondary {
+            border: 1px solid var(--border);
+            background: #ffffff05;
+        }
+
+        .button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 35px #a78bfa25;
+        }
+
+        section {
+            padding: 85px 0;
+        }
+
+        .label {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        h2 {
+            font-size: clamp(36px, 5vw, 56px);
+            letter-spacing: -2px;
+            margin-bottom: 40px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            padding: 35px;
+            background: linear-gradient(
+                145deg, #ffffff09, #ffffff03
+            );
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            transition: 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #a78bfa70;
+            box-shadow: 0 20px 60px #00000050;
+        }
+
+        .app-icon {
+            width: 75px;
+            height: 75px;
+            display: grid;
+            place-items: center;
+            border-radius: 22px;
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .perch {
+            background: linear-gradient(135deg, #c4b5fd, #7c3aed);
+        }
+
+        .mono {
+            background: linear-gradient(135deg, #475569, #18181b);
+            border: 1px solid #ffffff20;
+        }
+
+        .manifest {
+            background: linear-gradient(135deg, #fbbf24, #b45309);
+        }
+
+        .warranty {
+            background: linear-gradient(135deg, #34d399, #064e3b);
+        }
+
+        .card h3 {
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 12px;
+            color: #c4b5fd;
+            background: #a78bfa12;
+            border: 1px solid #a78bfa25;
+            padding: 7px 13px;
+            border-radius: 30px;
+        }
+
+        .about {
+            border-top: 1px solid var(--border);
+        }
+
+        .about p {
+            font-size: 21px;
+            line-height: 1.8;
+            max-width: 780px;
+            color: var(--muted);
+        }
+
+        .about strong {
+            color: white;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 35px;
+        }
+
+        .skill {
+            padding: 12px 20px;
+            background: #ffffff06;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px;
+        }
+
+        .contact {
+            text-align: center;
+            padding: 90px 25px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #7c3aed20, #0891b215);
+            border: 1px solid var(--border);
+            margin: 60px 0;
+        }
+
+        .contact h2 {
+            margin-bottom: 15px;
+        }
+
+        .contact p {
+            color: var(--muted);
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .email {
+            font-size: clamp(16px, 3vw, 25px);
+            color: #c4b5fd;
+            overflow-wrap: anywhere;
+        }
+
+        .email:hover {
+            color: white;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-top: 1px solid var(--border);
+            padding: 35px 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            50% {
+                opacity: 0.4;
+                transform: scale(0.8);
+            }
+        }
+
+        @keyframes gradient {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .hero {
+                min-height: 75vh;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            section {
+                padding: 55px 0;
+            }
+
+            .card {
+                padding: 26px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <nav>
+        <a href="#" class="logo">Reign<span>.</span></a>
+
+        <div class="nav-links">
+            <a href="#apps">Apps</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+
+        <div class="badge">
+            <span class="dot"></span>
+            Independent App Developer
+        </div>
+
+        <h1>
+            Simple ideas.<br>
+            <span class="gradient">Beautiful apps.</span>
+        </h1>
+
+        <p>
+            Hi, I'm Abhishek Saxena. I build thoughtful mobile
+            applications that make everyday life a little simpler,
+            more productive and more enjoyable.
+        </p>
+
+        <div class="buttons">
+            <a class="button primary" href="#apps">
+                Explore my apps ↗
+            </a>
+
+            <a class="button secondary" href="#contact">
+                Get in touch
+            </a>
+        </div>
+
+    </header>
+
+    <section id="apps">
+
+        <div class="label">Portfolio</div>
+
+        <h2>Apps I build.</h2>
+
+        <div class="grid">
+
+            <article class="card">
+
+                <div class="app-icon perch">P</div>
+
+                <h3>Perch — One Note</h3>
+
+                <p>
+                    A focused note-taking experience designed
+                    around one active thought. Capture ideas,
+                    set reminders and stay focused.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Productivity</span>
+                    <span class="tag">Notes</span>
+                    <span class="tag">Kotlin Multiplatform</span>
+                </div>
+
+            </article>
+
+            <article class="card">
+
+                <div class="app-icon mono">M</div>
+
+                <h3>MonoNote</h3>
+
+                <p>
+                    A minimal note-taking application for capturing
+                    everyday thoughts and organizing ideas with
+                    a clean, distraction-free interface.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Android</span>
+                    <span class="tag">Productivity</span>
+                    <span class="tag">Notes</span>
+                </div>
+
+            </article>
+
+            <article class="card">
+
+                <div class="app-icon manifest">369</div>
+
+                <h3>369 Manifestation</h3>
+
+                <p>
+                    A daily journaling experience for practicing
+                    affirmations, setting intentions and building
+                    consistent reflection habits.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Planned</span>
+                    <span class="tag">Lifestyle</span>
+                    <span class="tag">Journaling</span>
+                </div>
+
+            </article>
+
+            <article class="card">
+
+                <div class="app-icon warranty">W</div>
+
+                <h3>LifeWarranty AI</h3>
+
+                <p>
+                    A smarter way to organize receipts, manage
+                    household purchases and keep track of
+                    warranty expiration dates.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Planned</span>
+                    <span class="tag">AI</span>
+                    <span class="tag">Utilities</span>
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <section class="about" id="about">
+
+        <div class="label">About me</div>
+
+        <h2>Built with purpose.</h2>
+
+        <p>
+            I'm <strong>Abhishek Saxena</strong>, an independent
+            mobile application developer based in India.
+            Through <strong>Reign Developer</strong>, I create
+            useful digital products with a focus on simplicity,
+            performance and thoughtful design.
+        </p>
+
+        <div class="skills">
+            <span class="skill">Kotlin</span>
+            <span class="skill">Android</span>
+            <span class="skill">iOS</span>
+            <span class="skill">Jetpack Compose</span>
+            <span class="skill">SwiftUI</span>
+            <span class="skill">Kotlin Multiplatform</span>
+        </div>
+
+    </section>
+
+    <section class="contact" id="contact">
+
+        <div class="label">Contact & Support</div>
+
+        <h2>Let's connect.</h2>
+
+        <p>
+            For app support, feedback, privacy inquiries
+            or business opportunities.
+        </p>
+
+        <a class="email"
+           href="mailto:reign.developer@gmail.com">
+            reign.developer@gmail.com ↗
+        </a>
+
+    </section>
+
+    <footer>
+
+        <p>© 2026 Reign Developer. All rights reserved.</p>
+
+        <a href="https://github.com/Devloper-sudo"
+           target="_blank"
+           rel="noopener noreferrer">
+            GitHub ↗
+        </a>
+
+    </footer>
+
+</div>
+
+</body>
+</html>
